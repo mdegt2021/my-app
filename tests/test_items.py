@@ -27,6 +27,24 @@ def test_get_missing_item():
     assert r.status_code == 404
 
 
+def test_update_item():
+    r = client.post("/items/", json={"name": "original", "description": "first"})
+    assert r.status_code == 201
+    item_id = r.json()["id"]
+
+    r = client.put(f"/items/{item_id}", json={"name": "updated", "description": "second"})
+    assert r.status_code == 200
+    data = r.json()
+    assert data["id"] == item_id
+    assert data["name"] == "updated"
+    assert data["description"] == "second"
+
+
+def test_update_missing_item():
+    r = client.put("/items/99999", json={"name": "x", "description": ""})
+    assert r.status_code == 404
+
+
 def test_delete_item():
     r = client.post("/items/", json={"name": "to-delete", "description": "temp"})
     assert r.status_code == 201

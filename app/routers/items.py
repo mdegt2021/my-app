@@ -28,6 +28,15 @@ def create_item(payload: ItemCreate):
     return item
 
 
+@router.put("/{item_id}", response_model=Item)
+def update_item(item_id: int, payload: ItemCreate):
+    if item_id not in _db:
+        raise HTTPException(status_code=404, detail="Item not found")
+    item = Item(id=item_id, **payload.model_dump())
+    _db[item_id] = item
+    return item
+
+
 @router.delete("/{item_id}", status_code=204)
 def delete_item(item_id: int):
     if item_id not in _db:
