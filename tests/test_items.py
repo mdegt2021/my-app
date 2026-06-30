@@ -22,6 +22,12 @@ def test_create_and_get_item():
     assert r.json()["id"] == item_id
 
 
+def test_list_items():
+    r = client.get("/items/")
+    assert r.status_code == 200
+    assert isinstance(r.json(), list)
+
+
 def test_get_missing_item():
     r = client.get("/items/99999")
     assert r.status_code == 404
